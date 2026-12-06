@@ -1,9 +1,6 @@
-# Catan_tunable_Elo
-NYIT EENG 860 class project. Maskable PPO Catan model with targeted Elo using weight randomness and bias degradation. Relied on Catanatron.
-
 # 4-Player Catan Maskable PPO with INT8 Tunable Elo (DDA)
 
-NYIT EENG 860 (Efficient AI) project implementing a 4-player Settlers of Catan reinforcement learning agent trained via 2-stage curriculum Maskable PPO, compressed with Dynamic INT8 quantization, and calibrated for continuous Dynamic Difficulty Adjustment (DDA) using per-move variance-preserving weight noise and bias degradation.
+NYIT EENG 860 (Efficient AI) project built on **Catanatron**, implementing a 4-player Settlers of Catan reinforcement learning agent trained via 2-stage curriculum Maskable PPO, compressed with Dynamic INT8 quantization, and calibrated for continuous Dynamic Difficulty Adjustment (DDA) using per-move variance-preserving weight noise and bias degradation.
 
 ## Key Results
 - **Architecture:** Dual-branch `[128, 128]` Actor-Critic MLP (`Tanh` activations) over a 1,002-feature board state and 290 discrete masked actions (182,306 Actor parameters; Critic pruned for inference).
@@ -24,3 +21,15 @@ NYIT EENG 860 (Efficient AI) project implementing a 4-player Settlers of Catan r
 ## Setup & Usage
 ```bash
 pip install catanatron gymnasium stable-baselines3 sb3-contrib torch numpy scipy matplotlib
+```
+
+```bash
+# 1. (Optional) Retrain the 5M-step curriculum model (~3-4 hrs on 8 CPU cores)
+python train_4p_curriculum.py
+
+# 2. Run Dynamic INT8 quantization and the variance-preserving DDA Elo sweep
+python int8_vp_dda_sweep_4p.py
+
+# 3. Regenerate the interactive browser replay demo
+python demo_4p_replay.py
+```
